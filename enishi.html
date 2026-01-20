@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ご縁入力（任意）</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script defer src="./assets/enishi.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <a class="back" href="./index.html" aria-label="戻る">←</a>
+      <div class="titles">
+        <h1>ご縁入力（任意）</h1>
+        <p class="sub">30秒・2項目だけ（送信してもしなくてもOK）</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">入力フォーム</h2>
+      <p class="note">
+        今日の「ご縁マップ」を少しだけ豊かにするための任意アンケートです。<br />
+        入力が難しい場合は、見なくて大丈夫です。
+      </p>
+
+      <form id="form" class="form" autocomplete="off">
+        <label class="label">
+          ① 新郎または新婦と知り合った年（だいたいでOK）
+          <select name="year" class="select" required>
+            <option value="" selected disabled>選択してください</option>
+          </select>
+        </label>
+
+        <label class="label">
+          ② ご関係（当てはまるものを1つ）
+          <select name="relation" class="select" required>
+            <option value="" selected disabled>選択してください</option>
+            <option value="親族">親族</option>
+            <option value="友人">友人</option>
+            <option value="職場">職場</option>
+            <option value="その他">その他</option>
+          </select>
+        </label>
+
+        <button class="btn primary" type="submit">
+          送信する（任意）
+        </button>
+
+        <p id="status" class="note" role="status" aria-live="polite"></p>
+      </form>
+
+      <hr class="sep" />
+
+      <details class="faq">
+        <summary>個人情報は大丈夫？</summary>
+        <p>
+          このテンプレは「送信先URL」を設定するまでは、どこにも送信しません。<br />
+          実運用では Googleフォーム等に送信するのが簡単で安全です（後述の手順あり）。
+        </p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">送信先の設定（おすすめ）</h2>
+      <ol class="bullets">
+        <li>Googleフォームを作成（質問：年 / 関係）</li>
+        <li>フォームの「回答」→ スプレッドシートに保存</li>
+        <li>このページの <code>assets/enishi.js</code> の <code>FORM_ENDPOINT</code> を差し替え</li>
+      </ol>
+      <p class="note">※ 送信先を設定しない場合、送信ボタンは「端末内の仮送信」になります。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small><a href="./index.html">トップへ戻る</a></small>
+  </footer>
+</body>
+</html>
