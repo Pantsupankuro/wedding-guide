@@ -227,3 +227,66 @@ body{
   .grid{ grid-template-columns: 1fr 1fr; }
   .btn.subtle{ grid-column: 1 / -1; }
 }
+/* ====== WAFU BOOST (派手め和風) ====== */
+:root{
+  --paper: #f7f1e3;
+  --ink: #1a1612;
+  --vermillion: #8a1f1b;   /* 朱 */
+  --gold: #c7a24b;        /* 金 */
+  --gold2: #f2d98d;
+}
+
+body{
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(242,217,141,.35), transparent 60%),
+    radial-gradient(900px 500px at 85% 20%, rgba(199,162,75,.25), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.015), rgba(0,0,0,.015) 2px, transparent 2px, transparent 8px),
+    linear-gradient(180deg, var(--paper), #fff);
+}
+
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.header .brand{ position: relative; padding-bottom: 10px; }
+.header .brand::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height:3px;
+  background: linear-gradient(90deg, transparent, rgba(199,162,75,.9), rgba(138,31,27,.85), rgba(199,162,75,.9), transparent);
+}
+
+.card{
+  border: 1px solid rgba(199,162,75,.35);
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.76));
+}
+h1::first-letter{ color: var(--vermillion); }
+
+/* 小さな飾り（家紋っぽい丸） */
+.crest{
+  display:inline-block;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(199,162,75,.55);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.65);
+  background: radial-gradient(circle at 30% 30%, rgba(242,217,141,.7), transparent 55%);
+}
+
+/* 背景スライド（読みやすさ優先で薄く） */
+#bgSlider{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;            /* ←濃すぎたら 0.15 に */
+  filter: saturate(1.05) contrast(1.02);
+  transition: background-image 1.4s ease-in-out;
+}
